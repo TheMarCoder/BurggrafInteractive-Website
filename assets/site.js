@@ -12,11 +12,16 @@
   const HEADER_H = 72;
   const HEADER_LOGO_H = 56;
 
+  // Auf Mobilgeräten wandert das Logo nicht mit: es scrollt normal mit dem Hero weg
+  // und steht ab einem Punkt fest im Header (gleiche Abfrage wie in site.css)
+  const touch = window.matchMedia("(hover: none), (pointer: coarse)");
+
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
   let queued = false;
-  let vw, vh, bigW, x0, y0, x1, y1, scale1;
+  let lastTransform = "";
+  let vw, vh, bigW, x0, y0, x1, y1, scale1, dockAt;
 
   // Maße nur bei echter Größenänderung neu bestimmen. Die Hero-Höhe (100svh) bleibt stabil,
   // wenn mobile Browser beim Scrollen die Adressleiste ein- und ausblenden – window.innerHeight nicht.
@@ -35,6 +40,8 @@
     x1 = (vw - smallW) / 2;
     y1 = (HEADER_H - HEADER_LOGO_H) / 2;
     scale1 = smallW / bigW;
+    // erst andocken, wenn das große Logo ganz aus dem Bild gescrollt ist
+    dockAt = y0 + bigH;
 
     brand.style.width = `${bigW}px`;
   }
@@ -47,9 +54,23 @@
 
     if (!brand) return;
 
-    const e = easeInOut(p);
-    brand.style.transform =
-      `translate(${x0 + (x1 - x0) * e}px, ${y0 + (y1 - y0) * e}px) scale(${1 + (scale1 - 1) * e})`;
+    let transform;
+    if (touch.matches) {
+      const docked = window.scrollY >= dockAt;
+      brand.classList.toggle("is-docked", docked);
+      transform = docked
+        ? `translate(${x1}px, ${y1}px) scale(${scale1})`
+        : `translate(${x0}px, ${y0}px)`;
+    } else {
+      brand.classList.remove("is-docked");
+      const e = easeInOut(p);
+      transform =
+        `translate(${x0 + (x1 - x0) * e}px, ${y0 + (y1 - y0) * e}px) scale(${1 + (scale1 - 1) * e})`;
+    }
+
+    if (transform === lastTransform) return;
+    lastTransform = transform;
+    brand.style.transform = transform;
   }
 
   function queue() {

@@ -154,6 +154,19 @@ img {
   animation: fade-in 1.2s ease-out both;
 }
 
+/* Mobilgeräte: Logo scrollt normal mit dem Hero weg und erscheint ab einem Punkt fest im Header */
+@media (hover: none), (pointer: coarse) {
+  .brand {
+    position: absolute;
+    will-change: auto;
+  }
+
+  .brand.is-docked {
+    position: fixed;
+    animation: fade-in 0.3s ease-out;
+  }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -401,6 +414,16 @@ img {
   opacity: calc(1 - var(--p) * 0.7);
   /* Eigene Ebene, damit das Bild samt Schatten-Filtern nicht bei jedem Scroll-Frame neu gezeichnet wird */
   will-change: translate, scale, opacity;
+}
+
+/* Mobilgeräte: Logo bleibt statisch und scrollt einfach mit der Seite */
+@media (hover: none), (pointer: coarse) {
+  .game-hero__logo {
+    translate: none;
+    scale: none;
+    opacity: 1;
+    will-change: auto;
+  }
 }
 
 .game-hero__logo img {
