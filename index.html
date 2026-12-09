@@ -4,69 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Burggraf Interactive</title>
-  <style>
-    :root {
-      /* Akzentfarbe aus dem Spiel (BuildingDetails.ACCENT_COLOR) und das Braun seiner Panels (PANEL_COLOR) */
-      --accent: #dbb366;
-      --brown-dark: #1a140f;
-      --brown-deep: #0d0a07;
-    }
-
-    html, body {
-      margin: 0;
-      height: 100%;
-    }
-
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100dvh;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--brown-deep);
-      background-image:
-        radial-gradient(ellipse at 50% 45%, rgb(219 179 102 / 0.22) 0%, rgb(219 179 102 / 0.06) 35%, transparent 65%),
-        radial-gradient(ellipse at center, var(--brown-dark) 0%, var(--brown-deep) 100%);
-    }
-
-    img {
-      display: block;
-      max-width: 92vw;
-      max-height: 85dvh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      /* weiche Ränder, damit der dunkle Bildrand in den Hintergrund übergeht */
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%);
-      mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%);
-    }
-
-    footer {
-      position: fixed;
-      bottom: 16px;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    footer a {
-      color: rgb(219 179 102 / 0.45);
-      text-decoration: none;
-      transition: color 0.25s ease;
-    }
-
-    footer a:hover {
-      color: var(--accent);
-    }
-  </style>
+  <link rel="alternate" hreflang="de" href="https://burggraf-interactive.com/">
+  <link rel="alternate" hreflang="en" href="https://burggraf-interactive.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://burggraf-interactive.com/">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <img src="media/BurggrafInteractive_full.png" alt="Burggraf Interactive">
+  <header class="site-header">
+    <nav class="lang-switch" aria-label="Sprache">
+      <a href="./" hreflang="de" aria-current="true">DE</a>|<a href="en/" hreflang="en" lang="en">EN</a>
+    </nav>
+  </header>
 
-  <footer>
+  <a class="brand" href="#top" aria-label="Burggraf Interactive – nach oben">
+    <img src="media/BurggrafInteractive_full_1400.png" alt="Burggraf Interactive">
+  </a>
+
+  <main>
+    <section class="hero" id="top">
+      <a class="scroll-hint" href="#spiele">
+        Unsere Spiele
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </a>
+    </section>
+
+    <section class="section" id="spiele">
+      <div class="section-title">
+        <h2>Spiele</h2>
+        <div class="ornament"><span></span></div>
+      </div>
+
+      <div class="games">
+        <a class="game-card" href="thevoxelers/">
+          <div class="game-card__art">
+            <img src="media/Voxelers_Block_by_Block_1400.png" alt="">
+          </div>
+          <div class="game-card__body">
+            <span class="badge">Coming soon</span>
+            <h3>The Voxelers</h3>
+            <span class="game-card__cta">Zum Spiel &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <a href="impressum.html">Impressum &amp; Datenschutz</a>
   </footer>
+
+  <script src="assets/site.js"></script>
 </body>
 </html>

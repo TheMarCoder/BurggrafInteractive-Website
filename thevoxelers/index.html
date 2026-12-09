@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Voxelers – Burggraf Interactive</title>
+  <link rel="alternate" hreflang="de" href="https://burggraf-interactive.com/thevoxelers/">
+  <link rel="alternate" hreflang="en" href="https://burggraf-interactive.com/en/thevoxelers/">
+  <link rel="alternate" hreflang="x-default" href="https://burggraf-interactive.com/thevoxelers/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    // Kommt die Seite per View Transition von der Spielekarte, übernimmt die Transition das Hereinfliegen des Logos
+    addEventListener("pagereveal", (e) => {
+      if (e.viewTransition) document.documentElement.classList.add("vt");
+    });
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../#spiele">&larr; Alle Spiele</a>
+    <a class="header-logo" href="../" aria-label="Burggraf Interactive – Startseite">
+      <img src="../media/BurggrafInteractive_full_1400.png" alt="Burggraf Interactive">
+    </a>
+    <nav class="lang-switch" aria-label="Sprache">
+      <a href="./" hreflang="de" aria-current="true">DE</a>|<a href="../en/thevoxelers/" hreflang="en" lang="en">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero game-hero" id="top">
+      <h1 class="game-hero__logo">
+        <img src="../media/Voxelers_Block_by_Block_1400.png" alt="The Voxelers – Your World. Block by Block.">
+      </h1>
+
+      <a class="scroll-hint" href="#inhalt">
+        Mehr erfahren
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </a>
+    </section>
+
+    <section class="section game-content" id="inhalt">
+      <span class="badge badge--large">Coming soon</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../impressum.html">Impressum &amp; Datenschutz</a>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>
