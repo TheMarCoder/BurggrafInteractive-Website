@@ -3,6 +3,10 @@
 (() => {
   const root = document.documentElement;
   const brand = document.querySelector(".brand");
+  const hero = document.querySelector(".hero");
+  // --p nur an den Elementen setzen, die es nutzen – an :root gesetzt, müsste der Browser
+  // bei jedem Scroll-Frame die Styles der ganzen Seite neu berechnen
+  const targets = document.querySelectorAll(".site-header, .scroll-hint, .game-hero__logo");
 
   const LOGO_RATIO = 1672 / 941;
   const HEADER_H = 72;
@@ -12,30 +16,40 @@
   const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
   let queued = false;
+  let vw, vh, bigW, x0, y0, x1, y1, scale1;
+
+  // Maße nur bei echter Größenänderung neu bestimmen. Die Hero-Höhe (100svh) bleibt stabil,
+  // wenn mobile Browser beim Scrollen die Adressleiste ein- und ausblenden – window.innerHeight nicht.
+  function measure() {
+    vw = root.clientWidth;
+    vh = hero ? hero.offsetHeight : window.innerHeight;
+
+    if (!brand) return;
+
+    bigW = Math.min(vw * 0.92, vh * 0.72 * LOGO_RATIO);
+    const bigH = bigW / LOGO_RATIO;
+    const smallW = HEADER_LOGO_H * LOGO_RATIO;
+
+    x0 = (vw - bigW) / 2;
+    y0 = (vh - bigH) / 2 - vh * 0.04;
+    x1 = (vw - smallW) / 2;
+    y1 = (HEADER_H - HEADER_LOGO_H) / 2;
+    scale1 = smallW / bigW;
+
+    brand.style.width = `${bigW}px`;
+  }
 
   function update() {
     queued = false;
-    const vw = root.clientWidth;
-    const vh = window.innerHeight;
     const p = clamp01(window.scrollY / (vh * 0.6));
-    root.style.setProperty("--p", p.toFixed(4));
+    const value = p.toFixed(4);
+    for (const el of targets) el.style.setProperty("--p", value);
 
     if (!brand) return;
 
     const e = easeInOut(p);
-    const bigW = Math.min(vw * 0.92, vh * 0.72 * LOGO_RATIO);
-    const bigH = bigW / LOGO_RATIO;
-    const smallW = HEADER_LOGO_H * LOGO_RATIO;
-
-    const x0 = (vw - bigW) / 2;
-    const y0 = (vh - bigH) / 2 - vh * 0.04;
-    const x1 = (vw - smallW) / 2;
-    const y1 = (HEADER_H - HEADER_LOGO_H) / 2;
-
-    const w = bigW + (smallW - bigW) * e;
-    brand.style.width = `${bigW}px`;
     brand.style.transform =
-      `translate(${x0 + (x1 - x0) * e}px, ${y0 + (y1 - y0) * e}px) scale(${w / bigW})`;
+      `translate(${x0 + (x1 - x0) * e}px, ${y0 + (y1 - y0) * e}px) scale(${1 + (scale1 - 1) * e})`;
   }
 
   function queue() {
@@ -44,7 +58,21 @@
     requestAnimationFrame(update);
   }
 
+  let lastW = 0;
+  let lastH = 0;
+
+  function onResize() {
+    const w = root.clientWidth;
+    const h = hero ? hero.offsetHeight : window.innerHeight;
+    if (w === lastW && h === lastH) return;
+    lastW = w;
+    lastH = h;
+    measure();
+    queue();
+  }
+
   window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", queue);
+  window.addEventListener("resize", onResize);
+  onResize();
   update();
 })();

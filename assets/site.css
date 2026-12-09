@@ -66,9 +66,16 @@ img {
   z-index: -1;
   opacity: var(--p);
   background: linear-gradient(to bottom, rgb(13 10 7 / 0.96), rgb(13 10 7 / 0.82));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--accent-soft);
+  will-change: opacity;
+}
+
+/* Weichzeichner nur auf Geräten mit Maus – auf Mobilgeräten kostet er bei jedem Scroll-Frame zu viel */
+@media (hover: hover) and (pointer: fine) {
+  .site-header::before {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 .site-header a {
@@ -151,7 +158,9 @@ img {
 
 .hero {
   position: relative;
-  height: 100dvh;
+  /* svh statt dvh: ändert sich nicht, wenn mobile Browser die Adressleiste beim Scrollen ein-/ausblenden */
+  height: 100vh;
+  height: 100svh;
   display: grid;
   place-items: center;
   background-image:
@@ -174,6 +183,7 @@ img {
   color: var(--accent);
   text-decoration: none;
   opacity: calc(0.85 - var(--p) * 2);
+  will-change: opacity;
   animation: fade-in 1s ease-out 0.8s both;
 }
 
@@ -386,9 +396,11 @@ img {
   position: relative;
   margin: 0;
   width: min(88vw, 1000px);
-  translate: 0 calc(var(--p) * -14dvh);
+  translate: 0 calc(var(--p) * -14svh);
   scale: calc(1 - var(--p) * 0.15);
   opacity: calc(1 - var(--p) * 0.7);
+  /* Eigene Ebene, damit das Bild samt Schatten-Filtern nicht bei jedem Scroll-Frame neu gezeichnet wird */
+  will-change: translate, scale, opacity;
 }
 
 .game-hero__logo img {
